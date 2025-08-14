@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block body %}
+    <div class="page-container">
+        <h1 class="page-title">Friends List</h1>
+        
+        {% if not contacts %}
+            <div class="no-contacts">No contacts found</div>
+        {% endif %}
+        
+        <div class="contacts-grid">
+            {% for contact_id, info in contacts.items() %}
+            <div class="contact-card">
+                <div class="card-header">
+                    <h3>{{ info.fullname }}</h3>
+                    <span class="contact-id">ID: {{ contact_id }}</span>
+                </div>
+                <div class="card-body">
+                    <ul class="contact-details">
+                        <li><strong>Age:</strong> {{ info.age }}</li>
+                        <li><strong>Gender:</strong> {{ info.gender }}</li>
+                        <li><strong>Kinship:</strong> {{ info.kinship }}</li>
+                    </ul>
+                </div>
+                <div class="card-actions">
+                    <form method="POST" action="/edit_contact">
+                        <input type="hidden" name="contact_id" value="{{ contact_id }}">
+                        <button type="submit" class="edit-btn">Edit</button>
+                    </form>
+                    <form method="POST" action="/del_contact">
+                        <input type="hidden" name="contact_id" value="{{ contact_id }}">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="add-contact-form">
+            <h2>Add New Contact</h2>
+            <form method="POST" action="/add_contact">
+                <div class="form-group">
+                    <label for="fullname">Full Name:</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">Gender:</label>
+                    <input type="text" id="gender" name="gender" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="kinship">Kinship:</label>
+                    <input type="text" id="kinship" name="kinship">
+                </div>
+                
+                <button type="submit" class="submit-btn">Add Contact</button>
+            </form>
+        </div>
+
+        {% if editing %}
+        <div class="modal-overlay">
+            <div class="edit-window">
+                <h3>Edit Contact</h3>
+                <form method="POST" action="/update_contact">
+                    <input type="hidden" name="current_contact_id" value="{{ current_contact_id }}">
+                    {% for key, value in contacts[current_contact_id].items() %}
+                    <div class="form-group">
+                        <label>{{ key|title }}:</label>
+                        <input type="text" name="{{ key }}" value="{{ value }}">
+                    </div>
+                    {% endfor %}
+                    <div class="form-actions">
+                        <button type="submit" class="save-btn">Save</button>
+                        <a href="{{ url_for('cancel_edit') }}" class="cancel-btn">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}

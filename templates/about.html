@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="page-container">
+    <section class="about-hero">
+        <div class="container">
+            <h1 class="page-title">About FriendsBook</h1>
+            <p class="hero-subtitle">Connecting relationships since 2023</p>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <div class="container">
+            <div class="section-content">
+                <div class="text-content">
+                    <h2 class="section-title">Our Mission</h2>
+                    <p>At FriendsBook, we believe managing personal relationships should be simple, intuitive, and meaningful. Our platform helps you maintain all your important connections in one organized place.</p>
+                    <p>Whether it's family, friends, or professional contacts, we provide the tools to nurture every relationship in your life.</p>
+                </div>
+                <div class="image-content">
+                    <img src="{{ url_for('static', filename='images/about-connections.svg') }}" alt="Relationship Connections" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title">Meet The Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-photo">👨‍💻</div>
+                    <h3>Alex Johnson</h3>
+                    <p class="team-role">Founder & Developer</p>
+                    <p class="team-bio">Passionate about creating tools that simplify people's lives through technology.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👩‍🎨</div>
+                    <h3>Maria Garcia</h3>
+                    <p class="team-role">UI/UX Designer</p>
+                    <p class="team-bio">Focused on creating intuitive and beautiful user experiences.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-photo">👨‍💼</div>
+                    <h3>James Wilson</h3>
+                    <p class="team-role">Community Manager</p>
+                    <p class="team-bio">Connecting with users to understand their needs and improve our platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <div class="values-list">
+                <div class="value-item">
+                    <div class="value-icon">🤝</div>
+                    <h3>Connection</h3>
+                    <p>We believe technology should bring people closer, not create distance.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🔒</div>
+                    <h3>Privacy</h3>
+                    <p>Your data belongs to you. We'll never sell or misuse your information.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">✨</div>
+                    <h3>Simplicity</h3>
+                    <p>Complex relationships, made simple through thoughtful design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-cta">
+        <div class="container">
+            <h2 class="section-title">Have Questions?</h2>
+            <p>We'd love to hear from you! Reach out to our team for any inquiries.</p>
+            <div class="cta-buttons">
+                <a href="mailto:contact@friendsbook.com" class="cta-button">Email Us</a>
+                <a href="/" class="cta-button secondary">Return Home</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

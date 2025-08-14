@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="page-container">
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="page-title">Welcome to FriendsBook</h1>
+                <p class="hero-subtitle">Your complete relationship management system</p>
+                <div class="hero-cta">
+                    <a href="/friends" class="cta-button">Explore Contacts</a>
+                    <a href="/about" class="cta-button secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='images/relationship-web.svg') }}" alt="Relationship Network" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose FriendsBook?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family Tree</h3>
+                    <p>Visualize and manage complex family relationships with our intuitive hierarchy system.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Group Management</h3>
+                    <p>Create and organize contact groups for friends, colleagues, or special circles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Quick Search</h3>
+                    <p>Easily find any contact through our organized categorization system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Add Contacts</h3>
+                        <p>Start by adding individuals with their details and relationship types.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Organize</h3>
+                        <p>Categorize into family, friends, or custom groups as needed.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Manage</h3>
+                        <p>Edit, update, or remove contacts with our simple interface.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Users Say</h2>
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Finally a simple way to keep track of my large extended family!"
+                    </div>
+                    <div class="testimonial-author">- Sarah M.</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The group management saved me so much time organizing my contacts."
+                    </div>
+                    <div class="testimonial-author">- James L.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

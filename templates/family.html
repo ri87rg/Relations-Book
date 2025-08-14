@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="page-container">
+    <h1 class="page-title">Family Relationships</h1>
+    
+    {% if not contacts %}
+        <div class="no-contacts">No family contacts found</div>
+    {% endif %}
+    
+    {# Ancestors Section #}
+    {% set ancestor_types = ['Great Grandfather', 'Great Grandmother', 'Grandfather', 'Grandmother'] %}
+    {% set ancestor_contacts = [] %}
+    {% for contact_id, info in contacts.items() %}
+        {% if info.kinship.title() in ancestor_types %}
+            {% if ancestor_contacts.append((contact_id, info)) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if ancestor_contacts %}
+    <div class="relationship-section">
+        <h2 class="relationship-title">Ancestors</h2>
+        <div class="contacts-container">
+            {% for contact_id, info in ancestor_contacts %}
+            <div class="contact-card">
+                <div class="card-header">
+                    <h3>{{ info.fullname }}</h3>
+                    <span class="contact-id">ID: {{ contact_id }} • {{ info.kinship.title() }}</span>
+                </div>
+                <div class="card-body">
+                    <ul class="contact-details">
+                        <li><strong>Age:</strong> {{ info.age }}</li>
+                        <li><strong>Gender:</strong> {{ info.gender }}</li>
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {# Parents Section #}
+    {% set parent_types = ['Father', 'Mother'] %}
+    {% set parent_contacts = [] %}
+    {% for contact_id, info in contacts.items() %}
+        {% if info.kinship.title() in parent_types %}
+            {% if parent_contacts.append((contact_id, info)) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if parent_contacts %}
+    <div class="relationship-section">
+        <h2 class="relationship-title">Parents</h2>
+        <div class="contacts-container">
+            {% for contact_id, info in parent_contacts %}
+            <div class="contact-card">
+                <div class="card-header">
+                    <h3>{{ info.fullname }}</h3>
+                    <span class="contact-id">ID: {{ contact_id }} • {{ info.kinship.title() }}</span>
+                </div>
+                <div class="card-body">
+                    <ul class="contact-details">
+                        <li><strong>Age:</strong> {{ info.age }}</li>
+                        <li><strong>Gender:</strong> {{ info.gender }}</li>
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {# Siblings Section #}
+    {% set sibling_types = ['Brother', 'Sister'] %}
+    {% set sibling_contacts = [] %}
+    {% for contact_id, info in contacts.items() %}
+        {% if info.kinship.title() in sibling_types %}
+            {% if sibling_contacts.append((contact_id, info)) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if sibling_contacts %}
+    <div class="relationship-section">
+        <h2 class="relationship-title">Siblings</h2>
+        <div class="contacts-container">
+            {% for contact_id, info in sibling_contacts %}
+            <div class="contact-card">
+                <div class="card-header">
+                    <h3>{{ info.fullname }}</h3>
+                    <span class="contact-id">ID: {{ contact_id }} • {{ info.kinship.title() }}</span>
+                </div>
+                <div class="card-body">
+                    <ul class="contact-details">
+                        <li><strong>Age:</strong> {{ info.age }}</li>
+                        <li><strong>Gender:</strong> {{ info.gender }}</li>
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    {# Children & Descendants Section #}
+    {% set descendant_types = ['Son', 'Daughter', 'Grandson', 'Granddaughter', 'Great Grandson', 'Great Granddaughter'] %}
+    {% set descendant_contacts = [] %}
+    {% for contact_id, info in contacts.items() %}
+        {% if info.kinship.title() in descendant_types %}
+            {% if descendant_contacts.append((contact_id, info)) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+    {% if descendant_contacts %}
+    <div class="relationship-section">
+        <h2 class="relationship-title">Children & Descendants</h2>
+        <div class="contacts-container">
+            {% for contact_id, info in descendant_contacts %}
+            <div class="contact-card">
+                <div class="card-header">
+                    <h3>{{ info.fullname }}</h3>
+                    <span class="contact-id">ID: {{ contact_id }} • {{ info.kinship.title() }}</span>
+                </div>
+                <div class="card-body">
+                    <ul class="contact-details">
+                        <li><strong>Age:</strong> {{ info.age }}</li>
+                        <li><strong>Gender:</strong> {{ info.gender }}</li>
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
